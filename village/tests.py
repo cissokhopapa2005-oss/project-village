@@ -44,6 +44,7 @@ class TourismPagesTests(SimpleTestCase):
                 response = self.client.get(reverse(route_name))
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, heading)
+                self.assertContains(response, 'href="/static/css/style.css"')
 
     def test_navigation_links_to_all_sections(self):
         response = self.client.get(reverse("home"))

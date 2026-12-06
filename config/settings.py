@@ -10,7 +10,12 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
+from django.core.management.utils import get_random_secret_key
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -19,13 +24,60 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-dv(+)^dwgu0p)eo)xyr41r$8cu$0_=c4khaeppl-*svw-87m13'
+DJANGO_ENV = os.getenv("DJANGO_ENV", "development").strip().lower()
+VERCEL_ENV = os.getenv("VERCEL_ENV", "").strip().lower()
+IS_PRODUCTION = DJANGO_ENV == "production" or VERCEL_ENV == "production"
+IS_VERCEL = os.getenv("VERCEL") == "1" or bool(VERCEL_ENV)
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = (
+    not IS_PRODUCTION
+    and os.getenv("DJANGO_DEBUG", "False").strip().lower() in {"1", "true", "yes"}
+)
 
-ALLOWED_HOSTS = []
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    if IS_VERCEL:
+        raise ImproperlyConfigured(
+            "DJANGO_SECRET_KEY must be configured in the Vercel environment."
+        )
+    SECRET_KEY = get_random_secret_key()
+
+
+def _csv_env(name):
+    return [
+        value.strip()
+        for value in os.getenv(name, "").split(",")
+        if value.strip()
+    ]
+
+
+VERCEL_HOSTS = [
+    os.getenv(name, "").strip()
+    for name in (
+        "VERCEL_URL",
+        "VERCEL_BRANCH_URL",
+        "VERCEL_PROJECT_PRODUCTION_URL",
+    )
+]
+ALLOWED_HOSTS = list(
+    dict.fromkeys(
+        [
+            *_csv_env("DJANGO_ALLOWED_HOSTS"),
+            *(host for host in VERCEL_HOSTS if host),
+        ]
+    )
+)
+if not IS_PRODUCTION:
+    ALLOWED_HOSTS.extend(["localhost", "127.0.0.1"])
+
+CSRF_TRUSTED_ORIGINS = list(
+    dict.fromkeys(
+        [
+            *(f"https://{host}" for host in VERCEL_HOSTS if host),
+            *_csv_env("DJANGO_CSRF_TRUSTED_ORIGINS"),
+        ]
+    )
+)
 
 
 # Application definition
@@ -73,12 +125,26 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+DATABASE_URL = os.getenv("DATABASE_URL")
+if DATABASE_URL:
+    DATABASES = {
+        "default": dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=0,
+            ssl_require=True,
+        )
     }
-}
+elif IS_VERCEL:
+    raise ImproperlyConfigured(
+        "DATABASE_URL must be configured for Vercel deployments."
+    )
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # Password validation
@@ -116,6 +182,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
 # Email

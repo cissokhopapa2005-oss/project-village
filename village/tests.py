@@ -1,4 +1,6 @@
-from django.test import SimpleTestCase
+from xml.etree import ElementTree
+
+from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
 
 
@@ -131,3 +133,51 @@ class TourismPagesTests(SimpleTestCase):
         self.assertContains(response, "<summary")
         self.assertContains(response, "conditions peuvent changer")
         self.assertContains(response, reverse("contact"))
+
+
+class SitemapTests(SimpleTestCase):
+    expected_routes = (
+        "home",
+        "history",
+        "places",
+        "activities",
+        "gallery",
+        "planner",
+        "faq",
+        "contact",
+    )
+
+    def test_sitemap_is_valid_xml_and_lists_public_pages_only(self):
+        response = self.client.get("/sitemap.xml")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"].split(";")[0], "application/xml")
+        root = ElementTree.fromstring(response.content)
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locations = [
+            element.text
+            for element in root.findall("sm:url/sm:loc", namespace)
+        ]
+
+        self.assertEqual(len(locations), 8)
+        for route_name in self.expected_routes:
+            with self.subTest(route=route_name):
+                self.assertIn(f"http://testserver{reverse(route_name)}", locations)
+        self.assertFalse(any("/admin/" in location for location in locations))
+
+    @override_settings(IS_PRODUCTION=True)
+    def test_production_urls_use_the_canonical_domain(self):
+        response = self.client.get("/sitemap.xml")
+        root = ElementTree.fromstring(response.content)
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locations = [
+            element.text
+            for element in root.findall("sm:url/sm:loc", namespace)
+        ]
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(locations), 8)
+        self.assertTrue(
+            all(location.startswith("https://project-village-bay.vercel.app/") for location in locations)
+        )
+        self.assertFalse(any("testserver" in location for location in locations))

@@ -2,11 +2,10 @@
   "builds": [
     {
       "src": "config/wsgi.py",
-      "use": "@vercel/python"
-    },
-    {
-      "src": "staticfiles/**",
-      "use": "@vercel/static"
+      "use": "@vercel/python",
+      "config": {
+        "framework": "django"
+      }
     },
     {
       "src": "google1e3aa08a3def92ae.html",
@@ -20,7 +19,7 @@
     },
     {
       "src": "/static/(.*)",
-      "dest": "/staticfiles/$1"
+      "dest": "/static/$1"
     },
     {
       "src": "/(.*)",

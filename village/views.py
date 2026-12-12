@@ -1,7 +1,18 @@
+from django.http import HttpResponse
 from django.shortcuts import render
 
 
 VILLAGE_NAME = "Kédougou"
+CANONICAL_SITE_URL = "https://project-village-bay.vercel.app/"
+
+
+def robots(request):
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        f"Sitemap: {CANONICAL_SITE_URL}sitemap.xml\n"
+    )
+    return HttpResponse(content, content_type="text/plain; charset=utf-8")
 
 
 def home(request):

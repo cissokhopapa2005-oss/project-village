@@ -1,7 +1,12 @@
 {% extends 'village/base.html' %}
 {% load static %}
 
-{% block title %}Contact et préparation - Kédougou{% endblock %}
+{% block title %}Préparer et repérer Kédougou | Une région à vivre{% endblock %}
+{% block meta_description %}Repérez Kédougou sur la carte et consultez des conseils pour préparer vos visites et vérifier les informations locales.{% endblock %}
+{% block og_title %}Préparer et repérer Kédougou | Une région à vivre{% endblock %}
+{% block og_description %}Repérez Kédougou sur la carte et consultez des conseils pour préparer vos visites et vérifier les informations locales.{% endblock %}
+{% block twitter_title %}Préparer et repérer Kédougou | Une région à vivre{% endblock %}
+{% block twitter_description %}Repérez Kédougou sur la carte et consultez des conseils pour préparer vos visites et vérifier les informations locales.{% endblock %}
 {% block body_class %}page-contact{% endblock %}
 
 {% block content %}
@@ -13,7 +18,7 @@
     </section>
 
     <a class="contact-photo" href="https://www.google.com/maps/search/?api=1&amp;query=Kedougou%2C%20Senegal" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir la carte de Kédougou">
-        <img src="{% static 'images/cascade.jpg' %}" alt="Cascade de Kédougou, paysage à découvrir dans la région" fetchpriority="high">
+        <img src="{% static 'images/cascade.jpg' %}" alt="Cascade de Kédougou, paysage à découvrir dans la région" fetchpriority="high" width="720" height="1246" decoding="async">
         <span><small>UNE ESCALE AU SUD-EST DU SÉNÉGAL</small><span class="contact-photo-title">Préparez votre découverte de Kédougou <i aria-hidden="true">↗</i></span></span>
     </a>
 

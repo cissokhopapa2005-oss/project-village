@@ -1,13 +1,18 @@
 {% extends 'village/base.html' %}
 {% load static %}
 
-{% block title %}Histoire et cultures - Kédougou{% endblock %}
+{% block title %}Histoire et cultures de Kédougou | Une région à vivre{% endblock %}
+{% block meta_description %}Découvrez les cultures, les récits et le patrimoine du Pays bassari dans la région de Kédougou, au Sénégal.{% endblock %}
+{% block og_title %}Histoire et cultures de Kédougou | Une région à vivre{% endblock %}
+{% block og_description %}Découvrez les cultures, les récits et le patrimoine du Pays bassari dans la région de Kédougou, au Sénégal.{% endblock %}
+{% block twitter_title %}Histoire et cultures de Kédougou | Une région à vivre{% endblock %}
+{% block twitter_description %}Découvrez les cultures, les récits et le patrimoine du Pays bassari dans la région de Kédougou, au Sénégal.{% endblock %}
 {% block body_class %}page-history{% endblock %}
 
 {% block content %}
     <section class="page-heading" data-reveal>
         <p class="eyebrow">MÉMOIRE ET TRANSMISSION</p>
-        <h1>Une région façonnée par ses cultures</h1>
+        <h1>Une région façonnée par ses cultures à Kédougou</h1>
         <p>Dans le sud-est du Sénégal, l’histoire de Kédougou se raconte à travers ses communautés, ses paysages et des traditions toujours vivantes.</p>
     </section>
 
@@ -32,7 +37,7 @@
     </section>
 
     <section class="history-intro">
-        <img src="{% static 'images/cultures-locales.jpg' %}" alt="Femmes en tenue traditionnelle lors d'une célébration culturelle" fetchpriority="high">
+        <img src="{% static 'images/cultures-locales.jpg' %}" alt="Femmes en tenue traditionnelle lors d'une célébration culturelle" fetchpriority="high" width="595" height="395" decoding="async">
         <div class="history-intro-copy">
             <p class="eyebrow">UN PATRIMOINE VIVANT</p>
             <h2>Des cultures, des récits et des savoir-faire</h2>
@@ -48,7 +53,7 @@
             <p>Le « Pays bassari : paysages culturels Bassari, Peul et Bédik » est inscrit sur la Liste du patrimoine mondial de l’UNESCO depuis 2012. Cette reconnaissance met en valeur un patrimoine où les paysages et les cultures sont étroitement liés.</p>
             <a class="text-link" href="https://whc.unesco.org/fr/list/1407/" target="_blank" rel="noopener noreferrer">Découvrir la fiche UNESCO <span aria-hidden="true">↗</span></a>
         </div>
-        <img src="{% static 'images/pays-bassari.jpg' %}" alt="Rassemblement communautaire lors d'une célébration dans le Pays bassari" loading="lazy">
+        <img src="{% static 'images/pays-bassari.jpg' %}" alt="Rassemblement communautaire lors d'une célébration dans le Pays bassari" loading="lazy" width="960" height="640" decoding="async">
     </section>
 
     <section class="history-timeline" aria-label="Repère historique">
@@ -66,7 +71,7 @@
     </section>
 
     <section class="gold-feature history-gold-feature">
-        <img src="{% static 'images/orpaillage.jpg' %}" alt="Orpailleurs au travail, activité contemporaine de la région" loading="lazy">
+        <img src="{% static 'images/orpaillage.jpg' %}" alt="Orpailleurs au travail, activité contemporaine de la région" loading="lazy" width="768" height="937" decoding="async">
         <div>
             <p class="eyebrow">KÉDOUGOU AUJOURD’HUI</p>
             <h2>L’orpaillage, une activité contemporaine</h2>

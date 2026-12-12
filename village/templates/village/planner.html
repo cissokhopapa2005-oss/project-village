@@ -1,7 +1,12 @@
 {% extends 'village/base.html' %}
 {% load static %}
 
-{% block title %}Planifier mon séjour - Kédougou{% endblock %}
+{% block title %}Préparer un séjour à Kédougou | Une région à vivre{% endblock %}
+{% block meta_description %}Composez une première idée de séjour à Kédougou selon sa durée et vos centres d’intérêt, à adapter aux informations locales.{% endblock %}
+{% block og_title %}Préparer un séjour à Kédougou | Une région à vivre{% endblock %}
+{% block og_description %}Composez une première idée de séjour à Kédougou selon sa durée et vos centres d’intérêt, à adapter aux informations locales.{% endblock %}
+{% block twitter_title %}Préparer un séjour à Kédougou | Une région à vivre{% endblock %}
+{% block twitter_description %}Composez une première idée de séjour à Kédougou selon sa durée et vos centres d’intérêt, à adapter aux informations locales.{% endblock %}
 {% block body_class %}page-planner{% endblock %}
 
 {% block content %}
@@ -54,7 +59,7 @@
         </form>
 
         <aside class="planner-aside" aria-label="Préparer son séjour">
-            <img src="{% static 'images/observer-paysages.jpg' %}" alt="Vallée verdoyante encadrée de falaises de grès" loading="lazy">
+            <img src="{% static 'images/observer-paysages.jpg' %}" alt="Vallée verdoyante encadrée de falaises de grès" loading="lazy" width="736" height="1318" decoding="async">
             <div class="planner-aside-copy">
                 <p class="eyebrow">PRENDRE LE TEMPS</p>
                 <h2>Le bon voyage est celui qui laisse place à l’imprévu.</h2>

@@ -1,7 +1,12 @@
 {% extends 'village/base.html' %}
 {% load static %}
 
-{% block title %}À visiter - Kédougou{% endblock %}
+{% block title %}Lieux à découvrir à Kédougou | Une région à vivre{% endblock %}
+{% block meta_description %}Explorez les sites naturels et culturels présentés autour de Kédougou et renseignez-vous sur les conditions locales de visite.{% endblock %}
+{% block og_title %}Lieux à découvrir à Kédougou | Une région à vivre{% endblock %}
+{% block og_description %}Explorez les sites naturels et culturels présentés autour de Kédougou et renseignez-vous sur les conditions locales de visite.{% endblock %}
+{% block twitter_title %}Lieux à découvrir à Kédougou | Une région à vivre{% endblock %}
+{% block twitter_description %}Explorez les sites naturels et culturels présentés autour de Kédougou et renseignez-vous sur les conditions locales de visite.{% endblock %}
 {% block body_class %}page-places{% endblock %}
 
 {% block content %}
@@ -13,21 +18,21 @@
 
     <section class="place-grid">
         <article class="place-card">
-            <div class="place-art"><img src="{% static 'images/cascade.jpg' %}" alt="Cascade de Kédougou entourée de falaises et de végétation" loading="lazy"><span>01</span></div>
+            <div class="place-art"><img src="{% static 'images/cascade.jpg' %}" alt="Cascade de Kédougou entourée de falaises et de végétation" loading="lazy" width="720" height="1246" decoding="async"><span>01</span></div>
             <div class="place-copy"><p class="eyebrow">NATURE</p><h2>La cascade de Dindéfelo</h2><p>Une chute d'eau emblématique nichée dans un écrin de verdure, au sud-est du Sénégal. La visite se prépare avec un guide local.</p></div>
         </article>
         <article class="place-card">
-            <div class="place-art"><img src="{% static 'images/pays-bassari.jpg' %}" alt="Célébration et rassemblement communautaire dans le Pays bassari" loading="lazy"><span>02</span></div>
+            <div class="place-art"><img src="{% static 'images/pays-bassari.jpg' %}" alt="Célébration et rassemblement communautaire dans le Pays bassari" loading="lazy" width="960" height="640" decoding="async"><span>02</span></div>
             <div class="place-copy"><p class="eyebrow">PATRIMOINE</p><h2>Le Pays bassari</h2><p>Un paysage culturel exceptionnel, marqué par les traditions des communautés bassari, peul et bédik, inscrit au patrimoine mondial de l'UNESCO.</p></div>
         </article>
         <article class="place-card">
-            <div class="place-art"><img src="{% static 'images/niokolo-koba.jpg' %}" alt="Paysage de forêt et de cours d'eau dans le parc national du Niokolo-Koba" loading="lazy"><span>03</span></div>
+            <div class="place-art"><img src="{% static 'images/niokolo-koba.jpg' %}" alt="Paysage de forêt et de cours d'eau dans le parc national du Niokolo-Koba" loading="lazy" width="968" height="516" decoding="async"><span>03</span></div>
             <div class="place-copy"><p class="eyebrow">GRANDS ESPACES</p><h2>Le parc national du Niokolo-Koba</h2><p>Un vaste espace naturel du sud-est du Sénégal, reconnu pour sa biodiversité. Vérifiez les ouvertures, les accès et les règles du parc avant le départ.</p></div>
         </article>
     </section>
 
     <section class="gold-feature">
-        <img src="{% static 'images/orpaillage.jpg' %}" alt="Orpailleurs travaillant dans l'eau ocre d'un site d'orpaillage" loading="lazy">
+        <img src="{% static 'images/orpaillage.jpg' %}" alt="Orpailleurs travaillant dans l'eau ocre d'un site d'orpaillage" loading="lazy" width="768" height="937" decoding="async">
         <div>
             <p class="eyebrow">UNE RÉGION AUSSI MARQUÉE PAR L'OR</p>
             <h2>L'or, une activité importante du territoire</h2>

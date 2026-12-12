@@ -5,8 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#12241f">
-    <meta name="description" content="Découvrez Kédougou : son histoire, ses paysages, ses activités et sa culture.">
-    <title>{% block title %}Découvrir Kédougou{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Kédougou — Une région à vivre : découvrez son histoire, ses paysages, ses activités et sa culture.{% endblock %}">
+    <link rel="canonical" href="https://project-village-bay.vercel.app{{ request.path }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kédougou — Une région à vivre">
+    <meta property="og:title" content="{% block og_title %}Kédougou — Une région à vivre{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Découvrez Kédougou : son histoire, ses paysages, ses activités et sa culture.{% endblock %}">
+    <meta property="og:url" content="https://project-village-bay.vercel.app{{ request.path }}">
+    <meta property="og:image" content="https://project-village-bay.vercel.app{% static 'images/cascade.jpg' %}">
+    <meta property="og:image:alt" content="Cascade de Dindéfelo entourée de falaises et de végétation">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}Kédougou — Une région à vivre{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Découvrez Kédougou : son histoire, ses paysages, ses activités et sa culture.{% endblock %}">
+    <meta name="twitter:image" content="https://project-village-bay.vercel.app{% static 'images/cascade.jpg' %}">
+    <title>{% block title %}Kédougou — Une région à vivre{% endblock %}</title>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Kédougou — Une région à vivre",
+            "url": "https://project-village-bay.vercel.app/",
+            "inLanguage": "fr"
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">

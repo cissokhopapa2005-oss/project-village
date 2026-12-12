@@ -19,11 +19,13 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 
 from village.sitemaps import PublicPagesSitemap
+from village.views import robots
 
 sitemaps = {"pages": PublicPagesSitemap}
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("robots.txt", robots, name="robots"),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views.sitemap"),
     path('', include('village.urls')),
 ]

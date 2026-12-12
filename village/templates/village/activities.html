@@ -1,18 +1,23 @@
 {% extends 'village/base.html' %}
 {% load static %}
 
-{% block title %}Activités - Kédougou{% endblock %}
+{% block title %}Activités à Kédougou | Une région à vivre{% endblock %}
+{% block meta_description %}Inspirez votre séjour à Kédougou avec des idées de nature, de randonnée, de rencontres culturelles et de cuisine locale.{% endblock %}
+{% block og_title %}Activités à Kédougou | Une région à vivre{% endblock %}
+{% block og_description %}Inspirez votre séjour à Kédougou avec des idées de nature, de randonnée, de rencontres culturelles et de cuisine locale.{% endblock %}
+{% block twitter_title %}Activités à Kédougou | Une région à vivre{% endblock %}
+{% block twitter_description %}Inspirez votre séjour à Kédougou avec des idées de nature, de randonnée, de rencontres culturelles et de cuisine locale.{% endblock %}
 {% block body_class %}page-activities{% endblock %}
 
 {% block content %}
     <section class="page-heading" data-reveal>
         <p class="eyebrow">PRENDRE LE TEMPS</p>
-        <h1>Des expériences à vivre</h1>
+        <h1>Des expériences à vivre à Kédougou</h1>
         <p>Composez votre séjour au rythme de la nature et des rencontres. Les activités dépendent de la saison et des conditions locales.</p>
     </section>
 
     <section class="activity-photo">
-        <img src="{% static 'images/cascade.jpg' %}" alt="Cascade de Kédougou, cadre naturel pour une excursion accompagnée" fetchpriority="high">
+        <img src="{% static 'images/cascade.jpg' %}" alt="Cascade de Kédougou, cadre naturel pour une excursion accompagnée" fetchpriority="high" width="720" height="1246" decoding="async">
         <div>
             <p class="eyebrow">AU FIL DE L'EAU</p>
             <h2>La nature se découvre à son rythme.</h2>
@@ -24,7 +29,7 @@
         <article class="activity-item activity-item-featured">
             <div class="activity-item-content">
                 <figure class="activity-image">
-                    <img src="{% static 'images/randonnee-nature.jpg' %}" alt="Groupe de randonneurs marchant sur un sentier en forêt" loading="lazy">
+                    <img src="{% static 'images/randonnee-nature.jpg' %}" alt="Groupe de randonneurs marchant sur un sentier en forêt" loading="lazy" width="768" height="1024" decoding="async">
                     <figcaption><span>01</span> Escapade nature</figcaption>
                 </figure>
                 <div>
@@ -38,7 +43,7 @@
         <article class="activity-item activity-item-featured">
             <div class="activity-item-content">
                 <figure class="activity-image">
-                    <img src="{% static 'images/cultures-locales.jpg' %}" alt="Femmes en tenue traditionnelle lors d'une célébration culturelle" loading="lazy">
+                    <img src="{% static 'images/cultures-locales.jpg' %}" alt="Femmes en tenue traditionnelle lors d'une célébration culturelle" loading="lazy" width="595" height="395" decoding="async">
                     <figcaption><span>02</span> Patrimoine vivant</figcaption>
                 </figure>
                 <div>
@@ -52,7 +57,7 @@
         <article class="activity-item activity-item-featured">
             <div class="activity-item-content">
                 <figure class="activity-image">
-                    <img src="{% static 'images/observer-paysages.jpg' %}" alt="Vallée verdoyante encadrée de falaises de grès" loading="lazy">
+                    <img src="{% static 'images/observer-paysages.jpg' %}" alt="Vallée verdoyante encadrée de falaises de grès" loading="lazy" width="736" height="1318" decoding="async">
                     <figcaption><span>03</span> Panoramas & grands espaces</figcaption>
                 </figure>
                 <div>
@@ -72,11 +77,11 @@
                 </div>
                 <div class="cuisine-gallery" aria-label="Photos de plats à partager">
                     <figure>
-                        <img src="{% static 'images/saveurs-kedougou-1.jpg' %}" alt="Plat de poulet accompagné de riz" loading="lazy">
+                        <img src="{% static 'images/saveurs-kedougou-1.jpg' %}" alt="Plat de poulet accompagné de riz" loading="lazy" width="735" height="919" decoding="async">
                         <figcaption>Un plat à partager</figcaption>
                     </figure>
                     <figure>
-                        <img src="{% static 'images/saveurs-kedougou-2.jpg' %}" alt="Plat en sauce servi avec du riz" loading="lazy">
+                        <img src="{% static 'images/saveurs-kedougou-2.jpg' %}" alt="Plat en sauce servi avec du riz" loading="lazy" width="944" height="768" decoding="async">
                         <figcaption>Saveurs généreuses</figcaption>
                     </figure>
                 </div>

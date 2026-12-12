@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="{% static 'css/atlas.css' %}">
 </head>
 <body class="{% block body_class %}page-interior{% endblock %}">
-    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <a class="skip-link" href="#main-content"><span data-nosnippet>Aller au contenu</span></a>
     <div class="reading-progress" aria-hidden="true"><span></span></div>
     <header class="site-header">
         <a class="brand" href="{% url 'home' %}" aria-label="Kédougou, accueil">
@@ -49,15 +49,15 @@
             {% url 'home' as home_url %}{% url 'history' as history_url %}{% url 'places' as places_url %}
             {% url 'activities' as activities_url %}{% url 'gallery' as gallery_url %}{% url 'planner' as planner_url %}
             {% url 'faq' as faq_url %}{% url 'contact' as contact_url %}
-            <a href="{{ home_url }}" {% if request.path == home_url %}class="active" aria-current="page"{% endif %}>Accueil</a>
-            <a href="{{ history_url }}" {% if request.path == history_url %}class="active" aria-current="page"{% endif %}>Histoire</a>
-            <a href="{{ places_url }}" {% if request.path == places_url %}class="active" aria-current="page"{% endif %}>À visiter</a>
-            <a href="{{ activities_url }}" {% if request.path == activities_url %}class="active" aria-current="page"{% endif %}>Activités</a>
-            <a href="{{ gallery_url }}" {% if request.path == gallery_url %}class="active" aria-current="page"{% endif %}>Galerie</a>
-            <a href="{{ planner_url }}" {% if request.path == planner_url %}class="active" aria-current="page"{% endif %}>Mon séjour</a>
-            <a href="{{ faq_url }}" {% if request.path == faq_url %}class="active" aria-current="page"{% endif %}>FAQ</a>
-            <a href="{{ contact_url }}" {% if request.path == contact_url %}class="active" aria-current="page"{% endif %}>Contact</a>
-            <a class="nav-plan" href="{{ planner_url }}">Préparer mon voyage <span aria-hidden="true">↗</span></a>
+            <a href="{{ home_url }}" {% if request.path == home_url %}class="active" aria-current="page"{% endif %}><span data-nosnippet>Accueil</span></a>
+            <a href="{{ history_url }}" {% if request.path == history_url %}class="active" aria-current="page"{% endif %}><span data-nosnippet>Histoire</span></a>
+            <a href="{{ places_url }}" {% if request.path == places_url %}class="active" aria-current="page"{% endif %}><span data-nosnippet>À visiter</span></a>
+            <a href="{{ activities_url }}" {% if request.path == activities_url %}class="active" aria-current="page"{% endif %}><span data-nosnippet>Activités</span></a>
+            <a href="{{ gallery_url }}" {% if request.path == gallery_url %}class="active" aria-current="page"{% endif %}><span data-nosnippet>Galerie</span></a>
+            <a href="{{ planner_url }}" {% if request.path == planner_url %}class="active" aria-current="page"{% endif %}><span data-nosnippet>Mon séjour</span></a>
+            <a href="{{ faq_url }}" {% if request.path == faq_url %}class="active" aria-current="page"{% endif %}><span data-nosnippet>FAQ</span></a>
+            <a href="{{ contact_url }}" {% if request.path == contact_url %}class="active" aria-current="page"{% endif %}><span data-nosnippet>Contact</span></a>
+            <a class="nav-plan" href="{{ planner_url }}"><span data-nosnippet>Préparer mon voyage</span> <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
 
@@ -70,10 +70,10 @@
         <div class="footer-main">
             <a class="footer-title" href="{% url 'home' %}">Kédougou<span>Une région à vivre, une histoire à partager.</span></a>
             <div class="footer-links" aria-label="Liens utiles">
-                <a href="{% url 'places' %}">Explorer</a><a href="{% url 'history' %}">Cultures</a>
-                <a href="{% url 'gallery' %}">Galerie</a><a href="{% url 'planner' %}">Mon séjour</a>
+                <a href="{% url 'places' %}"><span data-nosnippet>Explorer</span></a><a href="{% url 'history' %}"><span data-nosnippet>Cultures</span></a>
+                <a href="{% url 'gallery' %}"><span data-nosnippet>Galerie</span></a><a href="{% url 'planner' %}"><span data-nosnippet>Mon séjour</span></a>
             </div>
-            <a class="footer-back-top" href="#main-content">Retour en haut ↑</a>
+            <a class="footer-back-top" href="#main-content"><span data-nosnippet>Retour en haut</span> ↑</a>
         </div>
         <div class="footer-bottom"><span>© 2026 · Découvrir Kédougou</span><span>Voyager avec curiosité et respect.</span></div>
     </footer>

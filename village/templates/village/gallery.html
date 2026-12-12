@@ -2,19 +2,20 @@
 {% load static %}
 
 {% block title %}Galerie de Kédougou | Une région à vivre{% endblock %}
-{% block meta_description %}Parcourez les images des paysages, des cultures et des activités présentés sur le site Kédougou — Une région à vivre.{% endblock %}
+{% block meta_description %}Parcourez les images de Kédougou : paysages du sud-est, cascade, savane, célébrations culturelles et scènes d’orpaillage artisanal.{% endblock %}
 {% block og_title %}Galerie de Kédougou | Une région à vivre{% endblock %}
-{% block og_description %}Parcourez les images des paysages, des cultures et des activités présentés sur le site Kédougou — Une région à vivre.{% endblock %}
+{% block og_description %}Parcourez les images de Kédougou : paysages du sud-est, cascade, savane, célébrations culturelles et scènes d’orpaillage artisanal.{% endblock %}
 {% block twitter_title %}Galerie de Kédougou | Une région à vivre{% endblock %}
-{% block twitter_description %}Parcourez les images des paysages, des cultures et des activités présentés sur le site Kédougou — Une région à vivre.{% endblock %}
+{% block twitter_description %}Parcourez les images de Kédougou : paysages du sud-est, cascade, savane, célébrations culturelles et scènes d’orpaillage artisanal.{% endblock %}
 {% block body_class %}page-gallery{% endblock %}
 
 {% block content %}
     <section class="page-heading" data-reveal>
         <p class="eyebrow">UN AVANT-GOÛT DU VOYAGE</p>
         <h1>Les paysages de Kédougou</h1>
-        <p>Découvrez Kédougou en images : cascades, paysages, patrimoine et activités de la région.</p>
+        <p>Découvrez Kédougou en images : cascades, paysages, patrimoine et activités de la région. Retrouvez aussi <a href="{% url 'activities' %}">des idées d’activités à Kédougou</a>.</p>
     </section>
+
     <div class="gallery-filter-panel" hidden>
         <div class="gallery-filters" role="group" aria-label="Filtrer les photos par thème">
             <button class="gallery-filter is-active" type="button" data-filter="all" aria-pressed="true">Tout voir</button>
